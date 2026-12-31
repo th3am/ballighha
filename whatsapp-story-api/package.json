@@ -15,7 +15,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "baileys": "github:th3am/ballighha-status-engine#bbe3a6a",
+    "baileys": "git+https://github.com/th3am/ballighha-status-engine.git#bbe3a6ab6abcfb04c5127611173ab461cbb54f5b",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
     "pino": "^9.5.0",
