@@ -12,6 +12,7 @@ export default function numbersPage() {
         form: { whatsapp_number: '' },
         error: '',
         renewing: null,
+        deleting: [],
 
         async init() {
             this.onSessionUpdated = () => this.load();
@@ -83,10 +84,13 @@ export default function numbersPage() {
         },
 
         async remove(session) {
+            if (this.deleting.length) return;
+            this.deleting.push(session.id);
+            try {
             const confirmed = await this.$store.confirm.ask({
-                title: 'حذف الرقم',
-                message: `سيتم فصل ${prettyPhone(session.whatsapp_number)} وحذف الجلسة نهائيًا. هل تريد المتابعة؟`,
-                confirmLabel: 'حذف الجلسة',
+                title: 'حذف رقم واتساب نهائيًا',
+                message: `سيتم حذف ${prettyPhone(session.whatsapp_number)} وملفات جلسته وجدولاته وسجل نشره من بلّغها. لن يُحذف حساب واتساب أو محتوى المكتبة. لإضافة الرقم لاحقًا ستحتاج ربطه من جديد. هل تريد المتابعة؟`,
+                confirmLabel: 'حذف الرقم والجلسة',
             });
 
             if (!confirmed) {
@@ -95,11 +99,13 @@ export default function numbersPage() {
 
             try {
                 await api.delete(`/whatsapp-sessions/${session.id}`);
-                notify('تم حذف الجلسة.');
+                this.sessions = this.sessions.filter(item => item.id !== session.id);
+                notify('تم حذف الرقم وجلسة الخدمة.');
                 await this.load();
             } catch (error) {
                 notify(error.message, 'error');
             }
+            } finally { this.deleting = this.deleting.filter(id => id !== session.id); }
         },
 
         async logout(session) {

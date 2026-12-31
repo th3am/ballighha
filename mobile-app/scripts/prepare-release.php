@@ -9,15 +9,15 @@ if (Native\Mobile\Edge\NativeRouter::registeredRoutes() === []) {
 }
 
 $command = new class extends Native\Mobile\Commands\PackageCommand {
-    protected $signature = 'ballighha:prepare-release';
+    protected $signature = 'ballighha:prepare-release {--plugins-only}';
 
     public function handle(): int
     {
         $this->buildType = 'release';
         $this->platform = 'android';
-        $this->prepareAndroidBuild(false, true, false);
+        if (!$this->option('plugins-only')) $this->prepareAndroidBuild(false, true, false);
         return $this->compileAndroidPlugins() ? self::SUCCESS : self::FAILURE;
     }
 };
 $command->setLaravel($app);
-exit($command->run(new Symfony\Component\Console\Input\ArrayInput([]), new Symfony\Component\Console\Output\ConsoleOutput()));
+exit($command->run(new Symfony\Component\Console\Input\ArrayInput(['--plugins-only' => in_array('--plugins-only', $_SERVER['argv'], true)]), new Symfony\Component\Console\Output\ConsoleOutput()));

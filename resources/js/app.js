@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import mobileNotificationsPage from './pages/mobile-notifications';
 
 import api, { clearToken, token } from './lib/api';
 import { notify, toastStore } from './lib/toast';
@@ -515,6 +516,7 @@ Alpine.store('theme', themeStore());
 Alpine.store('linker', linkerStore());
 
 Alpine.data('appShell', appShell);
+Alpine.data('mobileNotificationsPage', mobileNotificationsPage);
 Alpine.data('authPage', authPage);
 Alpine.data('dashboardPage', dashboardPage);
 Alpine.data('currentStatusesPage', currentStatusesPage);

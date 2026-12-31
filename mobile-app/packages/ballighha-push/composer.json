@@ -1,0 +1,10 @@
+{
+  "name": "ballighha/mobile-push",
+  "version": "1.0.0",
+  "description": "App-owned Android Firebase Cloud Messaging integration",
+  "type": "nativephp-plugin",
+  "license": "MIT",
+  "require": { "php": "^8.3", "nativephp/mobile": "^4.10" },
+  "autoload": { "psr-4": { "Ballighha\\Push\\": "src/" } },
+  "extra": { "laravel": { "providers": ["Ballighha\\Push\\PushServiceProvider"] }, "nativephp": { "manifest": "nativephp.json" } }
+}

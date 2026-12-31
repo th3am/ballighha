@@ -1,6 +1,6 @@
 # Ballighha Mobile
 
-Launcher name: **بلّغها**. The generated icon is `public/icon.png`. Version 0.1.1 (build 4) adds device-safe-area handling and immediate bottom-tab feedback with duplicate-tap protection. Push notifications are not enabled yet; see [Firebase setup in Arabic](FIREBASE_SETUP_AR.md).
+Launcher name: **بلّغها**. The generated icon is `public/icon.png`. Version 0.1.2 (build 5) includes an app-owned Android FCM plugin, an opt-in notification switch, device-safe-area handling and immediate bottom-tab feedback. No paid NativePHP Firebase plugin is used. Server deployment is required for sending notifications; see [Firebase setup in Arabic](FIREBASE_SETUP_AR.md).
 
 **لأغراض تعليمية وبحثية فقط.** لا نجيز أي استخدام مخالف للقانون أو مؤذٍ أو مزعج أو محرّم شرعًا. يُقدّم المشروع دون ضمانات، ولا نتحمل مسؤولية سوء الاستخدام في الحدود التي يسمح بها القانون. راجع [تنبيه الاستخدام](DISCLAIMER.md).
 

@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+Route::view('/admin/mobile-notifications', 'dashboard.mobile-notifications')->name('mobile-notifications');
+Route::get('/mobile-updates', [\App\Http\Controllers\MobileUpdateController::class, 'index']);
+Route::get('/mobile-updates/download', [\App\Http\Controllers\MobileUpdateController::class, 'download'])->middleware('throttle:10,1');
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes

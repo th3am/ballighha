@@ -1,40 +1,33 @@
-# تجهيز إشعارات تحديث بلّغها
+# إعداد إشعارات بلّغها بدون إضافة مدفوعة
 
-الإشعارات غير مفعلة في النسخة الحالية. الخطوات التالية تجهيز مطلوب قبل ربط إرسال تنبيه تلقائي عند نشر إصدار جديد.
+المشروع يستخدم الإضافة المحلية `packages/ballighha-push` مع Firebase SDK الرسمي على Android. لا يلزم شراء ترخيص NativePHP Firebase. الإضافة غير متاحة لـ iOS حاليًا.
 
-## 1. إنشاء مشروع Firebase
+## ملف التطبيق
 
-1. افتح [Firebase Console](https://console.firebase.google.com/) وأنشئ مشروعًا باسم Ballighha.
-2. أضف تطبيق Android باسم الحزمة `com.raddak.ballighha` بالضبط. الاسم الظاهر للمستخدم يظل «بلّغها».
-3. نزّل `google-services.json` وضعه في جذر `mobile-app` بجوار `composer.json`، وليس داخل مشروع Laravel الخاص بالسيرفر.
-
-راجع [إعداد Android الرسمي](https://firebase.google.com/docs/android/setup).
-
-## 2. إضافة NativePHP
-
-إضافة [nativephp/mobile-firebase](https://nativephp.com/plugins/nativephp/mobile-firebase) تدعم NativePHP v4 وهي إضافة Premium تحتاج ترخيصًا. لا تشترِها إلا بعد مراجعة شروطها وتوافقها.
-
-بعد تفعيل الوصول للإضافة في حساب NativePHP، اضبط بيانات Composer محليًا حسب صفحة الإضافة. لا تكتب الترخيص في GitHub أو في المحادثة. ثم من مجلد الموبايل:
+ضع `google-services.json` في جذر `mobile-app`. يجب أن يخص Android package `com.raddak.ballighha`. هذا ملف إعداد العميل فقط؛ لا تضع Service Account هنا.
 
 ```bash
-composer config repositories.nativephp-plugins composer https://plugins.nativephp.com
-composer require nativephp/mobile-firebase
-php artisan native:plugin:register nativephp/mobile-firebase
+composer install
 php artisan native:plugin:list
+php artisan native:plugin:validate
 ```
 
-يلزم بعدها إعادة بناء التطبيق؛ إضافة الملف وحدها لا تفعّل الإشعارات. مترجم الإضافة ينسخ إعداد Firebase إلى مشروع Android تلقائيًا.
+الإضافة مسجلة في `NativeServiceProvider`. مترجم الإضافة يولّد موارد Firebase الخاصة بالعميل أثناء البناء. إذا عدلت ملفات الإضافة المحلية وتستخدم Composer mirroring، نفّذ `composer reinstall ballighha/mobile-push` قبل البناء.
 
-## 3. إعداد الإرسال على السيرفر
+## ملف السيرفر
 
-من Firebase: Project settings ثم Service accounts ثم Generate new private key. احفظ ملف Service Account في مكان خاص على السيرفر خارج `public`، بصلاحيات محدودة. لا تضعه داخل تطبيق الموبايل أو داخل GitHub، ولا ترسل محتواه في المحادثة.
+ملف Service Account مكانه خارج `public` وخارج مستودع Git. على السيرفر فقط اضبط `FIREBASE_CREDENTIALS` إلى مساره الخاص. لا تضع توكن GitHub في التطبيق أيضًا.
 
-سنربط مساره بإعدادات Laravel على السيرفر، ونضيف تسجيل توكن الجهاز للمستخدم وتفضيل تفعيل/إلغاء تنبيهات التحديث. لا يُطلب الإذن دون إجراء واضح من المستخدم.
+اتبع [دليل نشر السيرفر والإشعارات](../DEPLOY_MOBILE_PUSH_AR.md) لتشغيل migrations والكرون وإعداد قراءة GitHub للريبو الخاص.
 
-## 4. الربط مع GitHub لاحقًا
+## التفعيل والاختبار
 
-بعد تجهيز الملف والترخيص، يبقى تنفيذ واختبار: تسجيل الأجهزة، إرسال FCM، استقبال GitHub webhook والتحقق من توقيعه، منع تكرار الإشعار، ومقارنة إصدار التطبيق.
+1. انشر تحديث السيرفر أولًا.
+2. ثبّت APK الإصدار 0.1.2 أو أحدث.
+3. سجّل الدخول وافتح الإعدادات وفعّل «إشعارات بلّغها» واسمح بها في Android.
+4. من حساب الأدمن على الموقع افتح `/admin/mobile-notifications` وأرسل رسالة اختبار بعد مراجعة المعاينة.
+5. جرّب وصولها والتطبيق في المقدمة ثم الخلفية، وجرّب إيقاف الخيار. لا تستخدم force-stop أثناء اختبار الخلفية.
 
-الريبو الحالي Private؛ لذلك رابط GitHub المباشر ليس رابط تحديث عامًا لكل المستخدمين. يجب توفير تنزيل HTTPS من السيرفر دون كشف توكن GitHub داخل التطبيق. التحديث يكون بموافقة المستخدم، وليس تثبيتًا صامتًا.
+لا تُعرض توكنات الأجهزة للمستخدم، ولا يحتاج التطبيق بيانات Service Account. وصول الإشعارات الفعلي يتطلب جهازًا بخدمات Google Play واتصالًا وإذنًا؛ الاختبارات الآلية وحدها لا تثبت العرض على الهاتف.
 
-ضع الملف في المسار المذكور وأبلغنا بتوفّره وترخيص الإضافة، دون مشاركة المفاتيح الخاصة. لم يتم بعد تنفيذ أو اختبار الإرسال التلقائي في هذه النسخة.
+المراجع: [FCM Android](https://firebase.google.com/docs/cloud-messaging/android/get-started)، [موارد إعداد Firebase](https://firebase.google.com/docs/android/google-services-plugin-and-file).

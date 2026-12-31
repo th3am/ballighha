@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c0e5ed3407101dabb1bb884cd111ced",
+    "content-hash": "a9b8e52e657137739cc9b07760649175",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -60,6 +60,43 @@
                 "source": "https://github.com/Bacon/BaconQrCode/tree/v3.1.1"
             },
             "time": "2026-04-05T21:06:35+00:00"
+        },
+        {
+            "name": "ballighha/mobile-push",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/ballighha-push",
+                "reference": "fc9d06eab30a8fd69592318f29c3217b908866ef"
+            },
+            "require": {
+                "nativephp/mobile": "^4.10",
+                "php": "^8.3"
+            },
+            "type": "nativephp-plugin",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Ballighha\\Push\\PushServiceProvider"
+                    ]
+                },
+                "nativephp": {
+                    "manifest": "nativephp.json"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Ballighha\\Push\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "App-owned Android Firebase Cloud Messaging integration",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "brick/math",

@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import { installMobileNavigation } from './lib/navigation';
+import { pushStore, disablePushForLogout } from './lib/push';
 
 import api, { clearToken, token } from './lib/api';
 import { notify, toastStore } from './lib/toast';
@@ -42,6 +43,7 @@ function authStore() {
         },
 
         async logout() {
+            await disablePushForLogout().catch(() => {});
             try {
                 await api.post('/auth/logout');
             } catch {
@@ -495,6 +497,7 @@ function appShell() {
 
             try {
                 await Alpine.store('auth').load();
+                void Alpine.store('push').sync();
             } catch (error) {
                 if (error.status === 401) {
                     return;
@@ -511,6 +514,7 @@ window.Alpine = Alpine;
 Alpine.store('toast', toastStore());
 Alpine.store('confirm', confirmStore());
 Alpine.store('auth', authStore());
+Alpine.store('push', pushStore());
 Alpine.store('theme', themeStore());
 Alpine.store('linker', linkerStore());
 

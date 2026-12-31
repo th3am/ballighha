@@ -165,9 +165,9 @@ class WhatsappSessionController extends Controller
     {
         return $this->proxy(function () use ($whatsappSession) {
             $response = $this->gateway->delete("sessions/{$whatsappSession->gateway_session_id}");
-            if ($response->successful() || $response->status() === 404) {
+            if ($response->successful() || ($response->status() === 404 && $response->json('error.code') === 'session_not_found')) {
                 $whatsappSession->delete();
-                return response()->json(['ok' => true]);
+                return response()->json(['ok' => true, 'message' => 'تم حذف الرقم وجلسة الخدمة.']);
             }
             return $response;
         });

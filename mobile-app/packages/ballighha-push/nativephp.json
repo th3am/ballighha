@@ -1,0 +1,19 @@
+{
+  "namespace": "BallighhaPush",
+  "platforms": ["android"],
+  "bridge_functions": [
+    { "name": "BallighhaPush.Status", "android": "com.ballighha.push.PushFunctions.Status" },
+    { "name": "BallighhaPush.Request", "android": "com.ballighha.push.PushFunctions.Request" },
+    { "name": "BallighhaPush.SetEnabled", "android": "com.ballighha.push.PushFunctions.SetEnabled" }
+  ],
+  "android": {
+    "min_version": 33,
+    "init_function": "com.ballighha.push.registerBallighhaPush",
+    "permissions": ["android.permission.POST_NOTIFICATIONS"],
+    "dependencies": { "implementation": ["com.google.firebase:firebase-messaging:25.0.1"] },
+    "services": [{ "name": "com.ballighha.push.BallighhaMessagingService", "exported": false, "intent_filters": [{ "action": "com.google.firebase.MESSAGING_EVENT" }] }],
+    "meta_data": [{ "name": "firebase_messaging_auto_init_enabled", "value": false }]
+  },
+  "ios": { "min_version": "18.2" },
+  "hooks": { "pre_compile": "ballighha-push:configure" }
+}

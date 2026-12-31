@@ -64,6 +64,7 @@ interface SessionEntry {
 export class SessionManager {
 	private readonly sessions = new Map<string, SessionEntry>()
 	private readonly entries: SessionEntry[] = []
+	private readonly removing = new Set<string>()
 
 	constructor(
 		private readonly baseConfig: AppConfig,
@@ -167,6 +168,7 @@ export class SessionManager {
 	}
 
 	get(sessionId: string): WhatsAppClient {
+		if (this.removing.has(sessionId)) throw conflict('session_removing', 'Session deletion is in progress.')
 		const entry = this.sessions.get(sessionId)
 		if (!entry) {
 			throw notFound(
@@ -258,11 +260,16 @@ export class SessionManager {
 			)
 		}
 		const entry = this.getEntry(sessionId)
-		await entry.client.stop()
-		this.sessions.delete(sessionId)
-		const index = this.entries.indexOf(entry)
-		if (index >= 0) this.entries.splice(index, 1)
+		if (this.removing.has(sessionId)) throw conflict('session_removing', 'Session deletion is in progress.')
+		this.removing.add(sessionId)
+		try {
+		try {
+			if (entry.client.getState().connection === 'open') await entry.client.logout()
+		} finally { await entry.client.stop() }
 		if (entry.sessionDir) {
+			if (path.resolve(entry.sessionDir) !== path.resolve(this.baseConfig.sessionsDir, sessionId)) {
+				throw new ApiError(500, 'invalid_session_path', 'Refusing an unexpected session directory.')
+			}
 			try {
 				await fs.rm(entry.sessionDir, { recursive: true, force: true })
 			} catch (error) {
@@ -277,7 +284,11 @@ export class SessionManager {
 				)
 			}
 		}
+		this.sessions.delete(sessionId)
+		const index = this.entries.indexOf(entry)
+		if (index >= 0) this.entries.splice(index, 1)
 		this.logger.info({ session: sessionId }, 'session removed')
+		} finally { this.removing.delete(sessionId) }
 	}
 
 	size(): number {

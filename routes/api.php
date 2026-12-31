@@ -26,6 +26,13 @@ use App\Http\Controllers\Api\WhatsappSessionController;
 */
 
 Route::prefix('v1')->name('v1.')->group(function () {
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::put('mobile-push/device', [\App\Http\Controllers\Api\MobilePushController::class, 'register'])->middleware('throttle:30,1');
+        Route::delete('mobile-push/device/{installation}', [\App\Http\Controllers\Api\MobilePushController::class, 'disable']);
+        Route::get('admin/mobile-notifications', [\App\Http\Controllers\Api\MobilePushController::class, 'index']);
+        Route::post('admin/mobile-notifications', [\App\Http\Controllers\Api\MobilePushController::class, 'store'])->middleware('throttle:5,1');
+        Route::post('admin/mobile-notifications/{campaign}/cancel', [\App\Http\Controllers\Api\MobilePushController::class, 'cancel']);
+    });
     Route::prefix('auth')->name('auth.')->group(function () {
         Route::post('register', [AuthController::class, 'register'])->name('register');
         Route::post('login', [AuthController::class, 'login'])->name('login');

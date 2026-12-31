@@ -18,6 +18,15 @@
         </div>
 
         <div class="grid items-start gap-6 lg:grid-cols-2">
+            <section class="card card-pad" x-show="$store.push.available" x-cloak>
+                <div class="flex items-center justify-between gap-4">
+                    <div><h2 class="text-lg font-bold">إشعارات بلّغها</h2><p class="mt-1 text-sm text-ink-500">تنبيهات التطبيق والإصدارات الجديدة.</p></div>
+                    <button type="button" role="switch" :aria-checked="$store.push.enabled" :disabled="$store.push.busy" @click="$store.push.toggle()" class="relative h-7 w-12 shrink-0 rounded-full transition-colors" :class="$store.push.enabled ? 'bg-brand-600' : 'bg-ink-300'" aria-label="تفعيل إشعارات بلّغها">
+                        <span class="absolute top-1 h-5 w-5 rounded-full bg-white transition-all" :class="$store.push.enabled ? 'left-1' : 'left-6'"></span>
+                    </button>
+                </div>
+                <p class="mt-3 text-sm text-ink-500" role="status" x-show="$store.push.busy">جارٍ تحديث إعدادات الإشعارات…</p>
+            </section>
             {{-- Profile --}}
             <section class="card card-pad">
                 <div class="flex items-center gap-4">

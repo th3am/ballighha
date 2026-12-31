@@ -1,5 +1,6 @@
 @php
     $nav = [
+        ['label' => 'إشعارات التطبيق', 'href' => '/admin/mobile-notifications', 'key' => 'mobile-notifications', 'icon' => 'bell', 'admin' => true],
         ['label' => 'لوحة التحكم', 'href' => '/dashboard', 'key' => 'dashboard', 'icon' => 'home'],
         ['label' => 'أرقام الواتساب', 'href' => '/whatsapp-numbers', 'key' => 'whatsapp-numbers', 'icon' => 'whatsapp'],
         ['label' => 'الحالات الحالية', 'href' => '/current-statuses', 'key' => 'current-statuses', 'icon' => 'eye'],

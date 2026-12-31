@@ -13,6 +13,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->command('status-schedules:run')->everyMinute()->withoutOverlapping();
+        $schedule->command('mobile-push:send')->everyMinute()->withoutOverlapping(5);
+        $schedule->command('mobile-push:check-release')->everyFiveMinutes()->withoutOverlapping(10);
     }
 
     /**

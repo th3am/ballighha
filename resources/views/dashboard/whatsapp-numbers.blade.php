@@ -108,7 +108,7 @@
                             </div>
                         </dl>
 
-                        <div class="mt-4 flex items-center gap-2" x-data="{ menu: false }">
+                        <div class="mt-4 flex flex-wrap items-center gap-2" x-data="{ menu: false }">
                             <template x-if="session.status === 'ready'">
                                 <div class="flex flex-wrap gap-2">
                                     <a class="btn btn-sm btn-outline" :href="`/current-statuses?session=${session.id}`">
@@ -116,7 +116,6 @@
                                         الحالات
                                     </a>
                                     <button type="button" class="btn btn-sm btn-warn" @click="logout(session)">تسجيل الخروج</button>
-                                    <button type="button" class="btn btn-sm btn-danger" @click="remove(session)">حذف</button>
                                 </div>
                             </template>
 
@@ -133,7 +132,11 @@
                                 </div>
                             </template>
 
-                            <div class="relative ms-auto">
+                            <div class="relative ms-auto flex items-center gap-1">
+                                <button type="button" class="btn btn-sm btn-danger" @click="remove(session)" :disabled="deleting.length > 0" :aria-label="'حذف رقم ' + session.whatsapp_number">
+                                    <x-icon name="trash" class="h-4 w-4" />
+                                    <span x-text="deleting.includes(session.id) ? 'جارٍ الحذف…' : 'حذف الرقم'"></span>
+                                </button>
                                 <button type="button" class="btn-icon-plain" @click="menu = !menu" aria-label="خيارات">
                                     <x-icon name="more-h" class="h-5 w-5" />
                                 </button>
