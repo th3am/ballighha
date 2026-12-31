@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 350" fill="none">
+    <defs>
+        <linearGradient id="archStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#037432" stop-opacity="0.30"/>
+            <stop offset="1" stop-color="#037432" stop-opacity="0.06"/>
+        </linearGradient>
+        <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#037432" stop-opacity="0.10"/>
+            <stop offset="1" stop-color="#037432" stop-opacity="0.02"/>
+        </linearGradient>
+    </defs>
+
+    <g opacity="0.9">
+        <!-- main arch -->
+        <path d="M52 350V176c0-44 26-78 66-104l27-18 27 18c40 26 66 60 66 104v174z" fill="url(#archFill)" stroke="url(#archStroke)" stroke-width="2"/>
+        <path d="M74 350V182c0-36 21-65 55-88l16-11 16 11c34 23 55 52 55 88v168z" stroke="#037432" stroke-opacity="0.13" stroke-width="1.5"/>
+        <path d="M145 350v-92c0-18 12-32 27-32s27 14 27 32v92" stroke="#037432" stroke-opacity="0.16" stroke-width="1.5"/>
+
+        <!-- dome + finial -->
+        <path d="M112 118c0-20 15-36 33-36s33 16 33 36z" fill="#037432" fill-opacity="0.10" stroke="#037432" stroke-opacity="0.22" stroke-width="1.5"/>
+        <path d="M145 82V66" stroke="#037432" stroke-opacity="0.28" stroke-width="1.5"/>
+        <circle cx="145" cy="62" r="3" fill="#037432" fill-opacity="0.28"/>
+
+        <!-- minarets -->
+        <path d="M30 350V206c0-10 6-18 14-22 8 4 14 12 14 22v144" stroke="#037432" stroke-opacity="0.16" stroke-width="1.5"/>
+        <path d="M37 184c0-7 3-12 7-14 4 2 7 7 7 14z" fill="#037432" fill-opacity="0.12"/>
+        <path d="M232 350V206c0-10 6-18 14-22 8 4 14 12 14 22v144" stroke="#037432" stroke-opacity="0.16" stroke-width="1.5"/>
+        <path d="M239 184c0-7 3-12 7-14 4 2 7 7 7 14z" fill="#037432" fill-opacity="0.12"/>
+
+        <!-- base line -->
+        <path d="M8 349h274" stroke="#037432" stroke-opacity="0.12" stroke-width="1.5"/>
+
+        <!-- leaves branch -->
+        <g stroke="#037432" stroke-opacity="0.22" stroke-width="1.4" fill="none">
+            <path d="M246 348c6-30 4-58-6-84"/>
+            <path d="M244 300c-11-4-18-12-20-24 12 0 20 6 24 16"/>
+            <path d="M247 280c10-5 15-13 15-25-11 2-18 9-20 18"/>
+            <path d="M240 322c-9-2-15-9-17-19 10 0 17 5 21 13"/>
+            <path d="M252 258c7-6 10-13 9-22-9 3-14 9-15 17"/>
+        </g>
+    </g>
+</svg>
