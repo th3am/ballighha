@@ -1,5 +1,7 @@
 # Ballighha | بلّغها
 
+Android notifications use the app-owned FCM plugin (no paid plugin required). Admin broadcasts: `/admin/mobile-notifications`. See [the Arabic deployment guide](DEPLOY_MOBILE_PUSH_AR.md) before deploying the new backend and APK.
+
 Laravel website and NativePHP mobile application in one repository, powered by [ballighha-status-engine](https://github.com/th3am/ballighha-status-engine).
 
 **لأغراض تعليمية وبحثية فقط.** لا نجيز أي استخدام مخالف للقانون أو مؤذٍ أو مزعج أو محرّم شرعًا. يُقدّم المشروع دون ضمانات، ولا نتحمل مسؤولية سوء الاستخدام في الحدود التي يسمح بها القانون. راجع [تنبيه الاستخدام](DISCLAIMER.md).

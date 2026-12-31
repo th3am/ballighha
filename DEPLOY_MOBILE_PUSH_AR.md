@@ -31,6 +31,18 @@ php artisan mobile-push:send --check-auth
 php artisan mobile-push:check-release --force
 ```
 
+لتطبيق إصلاح حذف ملفات جلسات واتساب، حدّث خدمة Node أيضًا مع الحفاظ على `.env` و`auth` و`data` و`sessions`:
+
+```bash
+cd whatsapp-story-api
+npm ci
+npm run build
+pm2 restart ballighha-gateway --update-env
+pm2 save
+```
+
+ملاحظة صيانة: Composer أبلغ عن تحذيرات أمنية في تبعيات الويب الحالية أثناء التثبيت. راجع `composer audit` وخطط لتحديثها بشكل منفصل؛ هذا التحديث ليس تدقيقًا أمنيًا كاملًا للمشروع.
+
 الأمر الأخير ينزل APK من الريبو إلى التخزين الخاص ويتحقق من الحجم والبصمة المتاحة قبل الإعلان عنه. يجب أن يكون `storage` قابلًا للكتابة، وأن تسمح الشبكة باتصالات HTTPS إلى GitHub وGoogle. إن كان PHP/Nginx يحدّ مهلة الطلبات، فالتنزيل من GitHub يتم في أمر CLI وليس من طلب المستخدم.
 
 5. في aaPanel Cron شغّل `schedule:run` كل دقيقة تحت مستخدم الموقع. لا تضف نسخة ثانية إن كان الكرون الحالي موجودًا:
