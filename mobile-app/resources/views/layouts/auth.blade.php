@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#E6F0EA" data-light-color="#E6F0EA">
-    <title>@yield('title', 'تسجيل الدخول') — وا ستوري</title>
+    <title>@yield('title', 'تسجيل الدخول') — بلّغها</title>
     @include('partials.theme-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-auth" data-page="@yield('page')">
+<body class="nativephp-safe-area min-h-screen bg-auth" data-page="@yield('page')">
     <div x-data="authPage()" class="mobile-auth relative flex min-h-screen items-center justify-center p-3 sm:p-6 lg:p-10">
         <button type="button" class="btn-icon absolute left-4 top-4 z-20" @click="$store.theme.toggle()" :aria-label="$store.theme.mode === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن'" :title="$store.theme.mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'">
             <x-icon name="moon" class="h-5 w-5" x-show="$store.theme.mode === 'light'" x-cloak />

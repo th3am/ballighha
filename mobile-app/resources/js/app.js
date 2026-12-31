@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import { installMobileNavigation } from './lib/navigation';
 
 import api, { clearToken, token } from './lib/api';
 import { notify, toastStore } from './lib/toast';
@@ -525,4 +526,5 @@ Alpine.data('hadithStudioPage', hadithStudioPage);
 Alpine.data('historyPage', historyPage);
 Alpine.data('settingsPage', settingsPage);
 
+installMobileNavigation(document.querySelector('[data-mobile-navigation]'));
 Alpine.start();

@@ -17,6 +17,8 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 /auth.json
+/google-services.json
+/*service-account*.json
 /.fleet
 /.idea
 /.nova

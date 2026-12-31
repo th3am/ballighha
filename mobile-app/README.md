@@ -1,5 +1,7 @@
 # Ballighha Mobile
 
+Launcher name: **بلّغها**. The generated icon is `public/icon.png`. Version 0.1.1 (build 4) adds device-safe-area handling and immediate bottom-tab feedback with duplicate-tap protection. Push notifications are not enabled yet; see [Firebase setup in Arabic](FIREBASE_SETUP_AR.md).
+
 **لأغراض تعليمية وبحثية فقط.** لا نجيز أي استخدام مخالف للقانون أو مؤذٍ أو مزعج أو محرّم شرعًا. يُقدّم المشروع دون ضمانات، ولا نتحمل مسؤولية سوء الاستخدام في الحدود التي يسمح بها القانون. راجع [تنبيه الاستخدام](DISCLAIMER.md).
 
 **Educational and research use only.** No unlawful, abusive, spam, or religiously prohibited (haram) use is authorized. Provided without warranty; responsibility for misuse is disclaimed to the extent permitted by law. Read [the usage disclaimer](DISCLAIMER.md).

@@ -329,6 +329,9 @@ return [
     */
 
     'cleanup_exclude_files' => [
+        'storage/app/*.png',
+        'storage/app/*.jks',
+        'public/icon-source.png',
         'storage/framework/sessions',
         'storage/framework/cache',
         'storage/framework/testing',

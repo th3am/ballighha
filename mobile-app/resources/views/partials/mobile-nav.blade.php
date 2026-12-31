@@ -8,7 +8,7 @@
     ];
 @endphp
 
-<nav class="mobile-nav lg:hidden" aria-label="التنقل الرئيسي">
+<nav data-mobile-navigation class="mobile-nav lg:hidden" aria-label="التنقل الرئيسي">
     @foreach ($tabs as $tab)
         <a href="{{ $tab['href'] }}" class="mobile-nav-link {{ $page === $tab['key'] ? 'is-active' : '' }}" @if ($page === $tab['key']) aria-current="page" @endif>
             <x-icon :name="$tab['icon']" class="h-[22px] w-[22px]" />

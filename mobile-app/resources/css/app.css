@@ -661,6 +661,11 @@
 }
 
 @media (max-width: 1023px) {
+    .nativephp-safe-area {
+        padding-top: var(--inset-top, env(safe-area-inset-top, 0px));
+        padding-bottom: var(--inset-bottom, env(safe-area-inset-bottom, 0px));
+    }
+
     .mobile-main {
         padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
     }
@@ -668,7 +673,7 @@
     .mobile-nav {
         position: fixed;
         inset-inline: 0;
-        bottom: 0;
+        bottom: var(--inset-bottom, 0px);
         z-index: 35;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -703,6 +708,32 @@
         color: #037432;
         background: #e9f3ed;
         font-weight: 700;
+    }
+
+    .mobile-nav-link {
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-nav-link.is-loading::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        inset-inline-end: 5px;
+        width: 10px;
+        height: 10px;
+        border: 2px solid currentColor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: mobile-nav-loading 0.7s linear infinite;
+    }
+
+    @keyframes mobile-nav-loading {
+        to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mobile-nav-link.is-loading::after { animation: none; }
     }
 
     .dark .mobile-nav-link.is-active {

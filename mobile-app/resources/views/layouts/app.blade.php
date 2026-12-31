@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#037432" data-light-color="#037432">
-    <title>@yield('title', 'لوحة التحكم') — وا ستوري</title>
+    <title>@yield('title', 'لوحة التحكم') — بلّغها</title>
     @include('partials.theme-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-white" data-page="@yield('page')">
+<body class="nativephp-safe-area min-h-screen bg-white" data-page="@yield('page')">
     <div x-data="appShell()" x-init="boot()" class="min-h-screen">
         <div
             x-show="sidebarOpen"
