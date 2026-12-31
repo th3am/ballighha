@@ -1,6 +1,8 @@
 # Ballighha Mobile
 
-Educational and research use only. See [the project disclaimer](../DISCLAIMER.md). Unlawful, abusive, and religiously prohibited uses are not authorized. This client connects to the Ballighha web backend, whose WhatsApp gateway depends on [ballighha-status-engine](https://github.com/th3am/ballighha-status-engine); the engine runs on the server, not on the phone.
+**لأغراض تعليمية وبحثية فقط.** لا نجيز أي استخدام مخالف للقانون أو مؤذٍ أو مزعج أو محرّم شرعًا. يُقدّم المشروع دون ضمانات، ولا نتحمل مسؤولية سوء الاستخدام في الحدود التي يسمح بها القانون. راجع [تنبيه الاستخدام](DISCLAIMER.md).
+
+**Educational and research use only.** No unlawful, abusive, spam, or religiously prohibited (haram) use is authorized. Provided without warranty; responsibility for misuse is disclaimed to the extent permitted by law. Read [the usage disclaimer](DISCLAIMER.md).
 
 NativePHP mobile client for the existing Ballighha service. The Blade/Alpine screens run inside a local PHP WebView. Account and story data stay on the server configured by `STORY_API_URL`; the app does not embed a gateway key or expose developer/API screens to users.
 

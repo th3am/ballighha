@@ -2,7 +2,9 @@
 
 Laravel website and NativePHP mobile application in one repository, powered by [ballighha-status-engine](https://github.com/th3am/ballighha-status-engine).
 
-**Educational and research use only.** Read [DISCLAIMER.md](DISCLAIMER.md). We do not authorize unlawful, abusive, spam, or religiously prohibited (haram) uses. No warranty is provided; responsibility for misuse is disclaimed to the extent permitted by law.
+**لأغراض تعليمية وبحثية فقط.** لا نجيز أي استخدام مخالف للقانون أو مؤذٍ أو مزعج أو محرّم شرعًا. يُقدّم المشروع دون ضمانات، ولا نتحمل مسؤولية سوء الاستخدام في الحدود التي يسمح بها القانون. راجع [تنبيه الاستخدام](DISCLAIMER.md).
+
+**Educational and research use only.** No unlawful, abusive, spam, or religiously prohibited (haram) use is authorized. Provided without warranty; responsibility for misuse is disclaimed to the extent permitted by law. Read [the usage disclaimer](DISCLAIMER.md).
 
 ## Projects
 
