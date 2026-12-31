@@ -16,7 +16,10 @@ class FcmService
         $key = 'mobile-push-oauth:'.hash('sha256', $path.':'.filemtime($path));
         return Cache::remember($key, 3000, function () use ($path) {
             $credentials = new ServiceAccountCredentials('https://www.googleapis.com/auth/firebase.messaging', $path);
-            $result = $credentials->fetchAuthToken();
+            $handler = \Google\Auth\HttpHandler\HttpHandlerFactory::build(new \GuzzleHttp\Client([
+                'connect_timeout' => 10, 'timeout' => 20, 'allow_redirects' => false,
+            ]));
+            $result = $credentials->fetchAuthToken($handler);
             if (empty($result['access_token'])) throw new RuntimeException('firebase_auth_failed');
             return $result['access_token'];
         });
